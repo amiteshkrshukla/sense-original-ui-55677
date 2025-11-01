@@ -2,6 +2,7 @@ import { Search, ShoppingCart, User, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -47,9 +48,11 @@ const Navbar = () => {
 
           {/* User Actions */}
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon" className="hidden md:flex hover:scale-110 transition-transform duration-300">
-              <User className="h-5 w-5" />
-            </Button>
+            <Link to="/account">
+              <Button variant="ghost" size="icon" className="hidden md:flex hover:scale-110 transition-transform duration-300" aria-label="Account">
+                <User className="h-5 w-5" />
+              </Button>
+            </Link>
             <Button variant="ghost" size="icon" className="relative hover:scale-110 transition-transform duration-300">
               <ShoppingCart className="h-5 w-5" />
               <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center animate-glow">

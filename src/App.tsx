@@ -5,6 +5,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Auth from "./pages/Auth";
+import ProductDetail from "./pages/ProductDetail";
+import Checkout from "./pages/Checkout";
+import AccountDashboard from "./pages/AccountDashboard";
+import AccountOrders from "./pages/AccountOrders";
+import AccountProfile from "./pages/AccountProfile";
 
 const queryClient = new QueryClient();
 
@@ -16,6 +22,13 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/account" element={<AccountDashboard />} />
+          <Route path="/account/orders" element={<AccountOrders />} />
+          <Route path="/account/profile" element={<AccountProfile />} />
+          <Route path="/login" element={<Auth />} />
+          <Route path="/signup" element={<Auth />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
